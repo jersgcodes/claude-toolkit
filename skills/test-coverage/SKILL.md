@@ -73,6 +73,17 @@ Report pass/fail count. If zero tests exist, flag it as a critical gap.
 
 ---
 
+**2b. Suite health (timing and design)**
+
+Run the suite once with timing (Python: `python -m pytest -q --durations=50`; other stacks: their
+equivalent) and apply the review in `/test-design` ("Reviewing an existing suite"): total time and
+the share taken by the 15 slowest files, time by layer (unit / real data / end to end), tests that
+pin a number from real data, tests that leave `git status` dirty, and files with no why line.
+Report these beside the coverage gaps: a suite that is slow or fails on legitimate data changes
+gets skipped, which is a coverage gap of its own.
+
+---
+
 **3. Check for duplicate tests**
 
 Scan test files for describe block names or test/it() names that appear in more than one file. Report duplicates and which file has the more thorough version.
@@ -175,4 +186,5 @@ If TESTING.md exists, prioritise `[?]` items (verify fixes) before `[ ]` items. 
 - Estimated coverage % (rough: tested / total)
 - Which test layer is most thin
 - Top 3 priority functions to test next
+- Suite health: total time, slowest files, count of tests that pin real-data numbers or write tracked files
 - One-line verdict: `PASS — coverage acceptable` / `WARN — gaps present` / `FAIL — critical paths untested`

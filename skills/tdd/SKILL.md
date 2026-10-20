@@ -69,6 +69,8 @@ def test_parse_invoice_extracts_total():
 
 **Critical rule:** If the test PASSES on the first run, the test is wrong (it's not actually testing the new behavior). Rewrite it.
 
+**Design rule:** shape every test by `/test-design`: a why line (with the incident and date for a regression), the cheapest layer that would catch the bug, shared expensive setup, no writes to tracked files, and no assertion that pins a number from today's real data.
+
 ---
 
 ## Step 3 — GREEN: simplest possible implementation
@@ -142,6 +144,8 @@ Next:
 - **Skipping the RED step** — if you don't see the test fail first, you don't know it's actually testing your code.
 - **Multiple assertions per test** — one test, one behavior. Split.
 - **Mocking everything** — in this workspace, prefer real dependencies (per the workspace MISTAKES.md "integration tests must hit a real database" rule).
+- **Rebuilding the same artefact in every test** — build it once in a module-scoped fixture and assert on it; see `/test-design` rule 3.
+- **Pinning today's data** — `assert count == 587` fails on every legitimate data change; assert the rule instead (`/test-design` rule 5).
 
 ---
 
@@ -156,4 +160,5 @@ Next:
 
 - Pulls from: `/feature-design` (when you have a plan but need implementation discipline)
 - Hands off to: `/test-coverage` (final coverage check), `/refactor` (cleanup with test safety)
+- Test shape: `/test-design` (the eight rules every test follows)
 - Hook-triggered: a PreToolUse hook on Write/Edit can prompt TDD when creating a new function in src/

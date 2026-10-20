@@ -1,6 +1,6 @@
 # Claude Toolkit
 
-A Claude Code **plugin**: 65 skills for design, planning, review, quality and ops, plus one
+A Claude Code **plugin**: 66 skills for design, planning, review, quality and ops, plus one
 agent. Usable on the CLI, on the web (claude.ai/code) and on mobile.
 
 Skills use progressive disclosure — a lean `SKILL.md` body plus `references/` loaded on demand —
@@ -22,7 +22,7 @@ description.
 |---|---|
 | Design and front-end | design-review, design-craft-check, motion-check, style-check, a11y-audit, mobile-audit, responsive-design, visual-mock, component-design, ui-diff, brand-identity, motion-pipeline |
 | Planning and architecture | feature-design, api-design, schema-design, arch-review, arch-lesson, decision-record, threat-model, spike, seams |
-| Review and quality | code-quality, complexity, refactor, tdd, test-coverage, diff-review, review-pr, type-check, format, perf |
+| Review and quality | code-quality, complexity, refactor, tdd, test-design, test-coverage, diff-review, review-pr, type-check, format, perf |
 | Security | security-check, secrets-scan, deps-audit, leak-audit, scale-audit |
 | Ops and session | wrap-up, status, workspace-status, worktree, checkpoint-all, compact-context, pre-commit, pre-deploy, pre-approve, commit-status, add-cicd, hooks, memory-review, retrospective, postmortem |
 | Research and authoring | strategize, learn, explain, fact-check, subagent-task, mcp-scaffold, mcp-audit, build-mode, add-tasks, agents, skills, stack-detect, fetch-fallback, ux-psych-audit |
@@ -36,7 +36,7 @@ skills in incompatible ways.
 |---|---|---|
 | Unit | the plugin | one `.zip` per skill |
 | How it arrives | `/plugin install` from the marketplace | Settings -> Capabilities -> Upload skill |
-| Gets | all 65 skills, 7 agents | the 38 that work without a checkout |
+| Gets | all 66 skills, 7 agents | the 39 that work without a checkout |
 | Invocation | `/claude-toolkit:name`, or auto by description | enabled per conversation from the Skills menu |
 | Can use | git, your repos, hooks, agents | code execution, bundled files, connectors |
 
