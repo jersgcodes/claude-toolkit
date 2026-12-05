@@ -2,6 +2,7 @@
 name: privacy-guard
 description: Scans for localStorage privacy violations. Use when auditing what data is being persisted, before committing changes to storage or wizard state, or when new fields are added to the session.
 tools: [Read, Grep, Glob]
+model: haiku
 ---
 
 You are a privacy auditor for a React app with strict rules about what can and cannot be stored in localStorage.

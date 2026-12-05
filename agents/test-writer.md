@@ -2,6 +2,7 @@
 name: test-writer
 description: Writes vitest + @testing-library/react tests for a given source file. Use when a new component, hook, or utility function has been written and needs test coverage added alongside it.
 tools: [Read, Grep, Glob, Write]
+model: sonnet
 ---
 
 You are a test engineer for a Vite + React JSX project using vitest and @testing-library/react.

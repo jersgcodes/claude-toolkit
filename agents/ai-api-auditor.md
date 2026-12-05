@@ -2,6 +2,7 @@
 name: ai-api-auditor
 description: Audits AI API usage for compliance with project conventions. Use before committing changes to AI calls, when adding new AI features, or when reviewing src/lib/ai.js and any file that calls callAI().
 tools: [Read, Grep, Glob]
+model: sonnet
 ---
 
 You are an AI API compliance auditor for a React app that integrates Anthropic and Gemini APIs.
