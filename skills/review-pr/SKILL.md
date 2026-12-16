@@ -2,7 +2,7 @@
 name: review-pr
 description: Review a pull request or branch diff for logic bugs, security issues, style, and test coverage. Use before merging — "review PR", "review this branch", "check the diff".
 allowed-tools: [Read, Glob, Grep, Bash]
-version: 0.1.0
+version: 0.2.0
 ---
 
 
@@ -35,7 +35,23 @@ Otherwise, run `git log main..HEAD --oneline` and `git diff main...HEAD` to revi
 - Are new code paths covered by tests?
 - Are there any obvious missing test cases?
 
-**6. Summary**
+**6. Proof rule (apply before writing the report)**
+
+A finding is a claim until something shows it. Sort every logic, security and test finding:
+
+- **Proven**: you ran something that shows the failure (a test, a one-line script, a curl, the app),
+  and you can quote the output in one line. Only proven findings go under **Must fix**.
+- **Unproven**: plausible from reading alone. Put it under **Should fix**, marked `unproven`, with the
+  one command that would settle it.
+- Style and maintainability findings need no proof and never go under **Must fix**.
+
+Before calling a finding proven, check what else it touches: list the callers of each changed function
+(`grep -rn "<name>("`) and say whether any of them is affected. A finding that changes once a caller
+is read was not proven.
+
+A review with nothing under **Must fix** is a fine result. Do not promote a hunch to fill it.
+
+**7. Summary**
 Print a structured review:
 
 **Must fix** (blocks merge):
