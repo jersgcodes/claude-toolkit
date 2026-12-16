@@ -2,7 +2,7 @@
 name: diff-review
 description: [CLI-only] Review changed code before it lands, for bugs, security, privacy, debug leftovers, style and missing tests. Scope follows the argument: no argument or `staged` reviews the staged diff, `branch` reviews the whole branch against main including its commit messages, and a PR number or branch name reviews someone else's work. Use before /pre-commit or before merging a feature branch.
 allowed-tools: [Read, Grep, Bash, Glob]
-version: 0.2.0
+version: 0.3.0
 ---
 
 Review changed code before it lands. `$ARGUMENTS` selects the scope:
@@ -65,7 +65,23 @@ For a dedicated pass rather than a spot check, run `/security-check`.
 
 ---
 
-**8. Report**
+**8. Proof rule (apply before writing the report)**
+
+A finding is a claim until something shows it. Sort every logic, security and test finding:
+
+- **Proven**: you ran something that shows the failure (a test, a one-line script, a curl, the app),
+  and you can quote the output in one line. Only proven findings go under **Must fix**.
+- **Unproven**: plausible from reading alone. Put it under **Should fix**, marked `unproven`, with the
+  one command that would settle it.
+- Style and maintainability findings need no proof and never go under **Must fix**.
+
+Before calling a finding proven, check what else it touches: list the callers of each changed function
+(`grep -rn "<name>("`) and say whether any of them is affected. A finding that changes once a caller
+is read was not proven.
+
+A review with nothing under **Must fix** is a fine result. Do not promote a hunch to fill it.
+
+**9. Report**
 
 ```
 Diff Review (<scope>) — <N> files changed, <+X/-Y> lines
@@ -84,9 +100,9 @@ Verdict: CLEAN / WARN / BLOCK
 
 - `CLEAN` — nothing found
 - `WARN` — debug leftovers, style or missing tests only
-- `BLOCK` — a bug, a security issue or a privacy violation
+- `BLOCK` — a proven bug or security issue (step 8), or a privacy violation
 
-**9. Next step**
+**10. Next step**
 
 - `BLOCK` — list the exact lines to fix. Do not proceed until they are resolved.
 - Staged scope, `CLEAN` or `WARN` — print "Ready for /pre-commit".
